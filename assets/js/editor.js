@@ -478,9 +478,12 @@
         ac.appendChild(d);
       });
       var hint = document.createElement("div"); hint.className = "ed-hint"; hint.textContent = "Tab übernehmen · ↑↓ auswählen · Esc schließen"; ac.appendChild(hint);
-      var xy = caretXY(start);
-      ac.style.left = Math.min(xy.x - ta.scrollLeft, Math.max(0, wrap.clientWidth - 260)) + "px"; ac.style.top = (xy.y - ta.scrollTop + 2) + "px";
+      placeAc();
       ac.classList.add("on");
+    }
+    function placeAc() {
+      var xy = caretXY(acStart);
+      ac.style.left = Math.max(0, Math.min(xy.x - ta.scrollLeft, wrap.clientWidth - 260)) + "px"; ac.style.top = (xy.y - ta.scrollTop + 2) + "px";
     }
     function moveAc(d) {
       acSel = (acSel + d + acItems.length) % acItems.length; acNav = true;
@@ -533,7 +536,7 @@
       else if (ac.classList.contains("on")) { if (/^delete/.test(e.inputType || "")) refreshAc(); else if (e.inputType) closeAc(); }
     });
     ta.addEventListener("blur", function () { setTimeout(closeAc, 120); });
-    ta.addEventListener("scroll", function () { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; closeAc(); });
+    ta.addEventListener("scroll", function () { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; if (ac.classList.contains("on")) placeAc(); });
     ta.addEventListener("click", function () { closeAc(); markCur(); });
     ta.addEventListener("keyup", markCur);
     lint();
