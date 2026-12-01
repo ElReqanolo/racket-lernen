@@ -348,7 +348,7 @@
   function fit(ta, min, max) {
     var y = window.scrollY;
     ta.style.height = "auto";
-    ta.style.height = Math.min(max || Infinity, Math.max(min, ta.scrollHeight + 4)) + "px";
+    ta.style.height = Math.min(max || Infinity, Math.max(min, ta.scrollHeight + ta.offsetHeight - ta.clientHeight + 2)) + "px";   // offset−client: Rahmen + Scrollbalken unten
     window.scrollTo(window.scrollX, y);
     if (document.activeElement !== ta) return;
     var cs = getComputedStyle(ta), lh = parseFloat(cs.lineHeight) || 22;
@@ -390,6 +390,8 @@
     var COPY = ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "tabSize", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "borderRadius"];
     function styleLike(el) { var cs = getComputedStyle(ta); COPY.forEach(function (k) { el.style[k] = cs[k]; }); }
     styleLike(hl);
+    // Platz unten/rechts, damit der farbige Text so weit scrollen kann wie das Textfeld (das hat Scrollbalken und dadurch weniger Innenfläche)
+    hl.style.paddingBottom = "calc(" + hl.style.paddingBottom + " + 40px)"; hl.style.paddingRight = "calc(" + hl.style.paddingRight + " + 40px)";
 
     // farbiger Text im Hintergrund + rote Wellenlinie unter Fehlern
     function paint(errs) {
