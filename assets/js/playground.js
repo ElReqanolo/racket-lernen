@@ -361,7 +361,7 @@
       if (v !== M.Void && v !== undefined) addActions(rl, src.trim(), v);
       if (pendingAnim.length) launchPending();
     } catch (e) { e = wrapErr(e); line("err repl", "> " + src, e.message, P && P.errorHint(e)); }
-    hist.unshift(src); hpos = -1; repl.value = "";
+    hist.unshift(src); hpos = -1; repl.value = ""; replSize();
     out.scrollTop = out.scrollHeight;
   }
   var hist = [], hpos = -1;
@@ -385,8 +385,23 @@
     }
   });
   ta.addEventListener("input", function () { store.set("sdp-playground", ta.value); autosize(); });
+  // Eingabezeile „>“: mehrzeilig wie das Interaktionsfenster in DrRacket – Enter wertet aus, wenn der Ausdruck vollständig ist,
+  // sonst (offene Klammer/Zeichenkette) oder mit Umschalt+Enter gibt es eine neue Zeile
+  function replSize() { repl.style.height = "auto"; repl.style.height = Math.min(220, repl.scrollHeight) + "px"; }
+  function replIncomplete(src) {
+    try { M.readAll(src); return false; }
+    catch (e) { return /fehlt die schließende Klammer|wird nicht mit " geschlossen/.test(e.message || ""); }   // shortcut: erkennt „unvollständig“ an der Parser-Meldung; anpassen, falls sich die Meldung ändert
+  }
+  function replSet(v) { repl.value = v; replSize(); repl.selectionStart = repl.selectionEnd = v.length; }
+  repl.addEventListener("input", replSize);
   repl.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); evalRepl(); }
+    var v0 = repl.value, caret = repl.selectionStart;
+    if (e.key === "Enter" && !e.shiftKey && !replIncomplete(v0)) { e.preventDefault(); evalRepl(); }
+    else if (e.key === "Enter") {
+      var ln = v0.slice(0, caret); ln = ln.slice(ln.lastIndexOf("\n") + 1);
+      var ind = (/^\s*/.exec(ln) || [""])[0]; if ((ln.match(/\(/g) || []).length > (ln.match(/\)/g) || []).length) ind += "  ";
+      e.preventDefault(); window.RacketEditor.insertText(repl, "\n" + ind); replSize();
+    }
     else if (e.key === "Tab" && window.RacketEditor) {
       var pos = repl.selectionStart, st = pos, v = repl.value;
       while (st > 0 && !/[\s()\[\]";']/.test(v[st - 1])) st--;
@@ -398,8 +413,9 @@
       repl.value = v.slice(0, st) + c + v.slice(pos); repl.selectionStart = repl.selectionEnd = st + c.length;
       if (names.length > 1 && c === pre) { line("info", null, "Passend: " + names.slice(0, 12).join("  ") + (names.length > 12 ? "  …" : "")); out.scrollTop = out.scrollHeight; }
     }
-    else if (e.key === "ArrowUp" && hist.length) { hpos = Math.min(hist.length - 1, hpos + 1); repl.value = hist[hpos]; e.preventDefault(); }
-    else if (e.key === "ArrowDown") { hpos = Math.max(-1, hpos - 1); repl.value = hpos < 0 ? "" : hist[hpos]; e.preventDefault(); }
+    // Verlauf mit ↑/↓ nur in der ersten bzw. letzten Zeile, sonst bewegt sich der Cursor normal zwischen den Zeilen
+    else if (e.key === "ArrowUp" && hist.length && v0.lastIndexOf("\n", caret - 1) < 0) { hpos = Math.min(hist.length - 1, hpos + 1); replSet(hist[hpos]); e.preventDefault(); }
+    else if (e.key === "ArrowDown" && v0.indexOf("\n", caret) < 0) { hpos = Math.max(-1, hpos - 1); replSet(hpos < 0 ? "" : hist[hpos]); e.preventDefault(); }
   });
   runBtn.addEventListener("click", run);
   clearBtn.addEventListener("click", function () { if (!ta.value || confirm("Code wirklich löschen?")) { ta.value = ""; ta.dispatchEvent(new Event("input")); out.innerHTML = ""; interp = null; } });

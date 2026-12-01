@@ -560,7 +560,7 @@ playground_body = """
 <div class="pg-outhead">Ausgabe</div>
 <div id="pg-anim" hidden></div>
 <div id="pg-out" aria-live="polite"></div>
-<div class="pg-replrow"><span>&gt;</span><input id="pg-repl" type="text" spellcheck="false" autocomplete="off" placeholder="Ausdruck eintippen und Enter drücken, z. B. (* 6 7)" aria-label="Ausdruck auswerten"></div>
+<div class="pg-replrow"><span>&gt;</span><textarea id="pg-repl" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Ausdruck eintippen und Enter drücken, z. B. (* 6 7) – Umschalt+Enter für eine neue Zeile" aria-label="Ausdruck auswerten"></textarea></div>
 </div>
 </div>
 <div id="pg-stepper" class="st-overlay" hidden role="dialog" aria-modal="true" aria-label="Stepper">
