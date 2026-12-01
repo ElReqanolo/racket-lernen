@@ -307,9 +307,10 @@ aside.toc a.kaplink .kp.full::after{content:" ✓"}
 .pg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .pg-acts .chip{font-size:12px;padding:2px 9px;color:var(--muted)}
 .pg-img canvas{border:1px solid var(--line);border-radius:4px;margin-top:4px;display:block}
-.pg-replrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
+.pg-replrow{display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
 .pg-replrow span{font-family:var(--mono);color:var(--accent);font-weight:700}
-#pg-repl{flex:1;border:0;background:transparent;color:var(--text);font-family:var(--mono);font-size:14px;outline:none;padding:4px 0}
+.pg-replrow span{padding-top:4px;line-height:1.5}
+#pg-repl{flex:1;border:0;background:transparent;color:var(--text);font-family:var(--mono);font-size:14px;line-height:1.5;outline:none;padding:4px 0;resize:none;overflow-y:auto;max-height:220px;tab-size:2}
 @media (max-width:960px){.pg{grid-template-columns:1fr!important;gap:16px}.pg-split{display:none}.pg-right{position:static;max-height:none}}
 aside.toc a.kaplink.sub{padding-left:20px;font-size:.88em}
 
