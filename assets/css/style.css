@@ -274,13 +274,22 @@ aside.toc a.kaplink .kp.full::after{content:" ✓"}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
 
 /* Playground */
-.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:start}
+/* Trennlinie zum Ziehen (nebeneinander) */
+.pg-split{align-self:stretch;cursor:col-resize;position:relative;touch-action:none}
+.pg-split::after{content:"";position:absolute;top:0;bottom:0;left:9px;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.pg-split:hover::after,.pg-split:focus-visible::after,.pg-split.drag::after{background:var(--ink)}
+/* untereinander wie in DrRacket: oben Definitionen, unten Interaktionen */
+[data-pg="stack"] .pg{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+[data-pg="stack"] .pg-split{display:none}
+[data-pg="stack"] .pg-right{position:static;max-height:none}
+[data-pg="stack"] #pg-out{min-height:260px;max-height:60vh}
 .pg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
 .pg-run{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:15.5px;transition:transform .12s var(--ease)}
 .pg-run:active{transform:translateY(1px)}
 [data-theme="dark"] .pg-run,[data-theme="dark"] .aufgabe-work .pruefen,[data-theme="dark"] .nextbtn{color:#0f131b!important}
 .pg-bar select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:14px}
-#pg-code{width:100%;min-height:320px;font-family:var(--mono);font-size:14.5px;line-height:1.55;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--code-bg);color:var(--text);resize:vertical;tab-size:2}
+#pg-code{width:100%;min-height:160px;font-family:var(--mono);font-size:14.5px;line-height:1.55;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--code-bg);color:var(--text);resize:vertical;tab-size:2}
 #pg-code:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .pg-right{position:sticky;top:76px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;max-height:calc(100vh - 100px)}
 .pg-outhead{padding:9px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;color:var(--muted)}
@@ -301,7 +310,7 @@ aside.toc a.kaplink .kp.full::after{content:" ✓"}
 .pg-replrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px}
 .pg-replrow span{font-family:var(--mono);color:var(--accent);font-weight:700}
 #pg-repl{flex:1;border:0;background:transparent;color:var(--text);font-family:var(--mono);font-size:14px;outline:none;padding:4px 0}
-@media (max-width:960px){.pg{grid-template-columns:1fr}.pg-right{position:static;max-height:none}}
+@media (max-width:960px){.pg{grid-template-columns:1fr!important;gap:16px}.pg-split{display:none}.pg-right{position:static;max-height:none}}
 aside.toc a.kaplink.sub{padding-left:20px;font-size:.88em}
 
 /* Übungen: Aufgabenkarten mit fester Abgabe */

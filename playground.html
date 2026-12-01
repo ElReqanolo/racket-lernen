@@ -6,8 +6,8 @@
 <title>Playground · Racket lernen</title>
 <meta name="description" content="Racket lernen mit „Schreibe Dein Programm!“: Erklärungen, Befehle, Glossar, Fehlermeldungen und Übungen.">
 <link rel="icon" href="assets/favicon.svg?v=6e6bdb33" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=c324685a">
-<script>window.sdpApply=function(){try{var d=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('sdp-design'),a=g('sdp-accent'),f=g('sdp-font');d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(a){d.setAttribute('data-acc','');d.style.setProperty('--acc',a)}else d.removeAttribute('data-acc');d.style.setProperty('--fs',f||1);if(g('sdp-motion')==='off')d.setAttribute('data-motion','off');else d.removeAttribute('data-motion')}catch(e){}};sdpApply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sdpApply)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=1ebfa37f">
+<script>window.sdpApply=function(){try{var d=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('sdp-design'),a=g('sdp-accent'),f=g('sdp-font');d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(a){d.setAttribute('data-acc','');d.style.setProperty('--acc',a)}else d.removeAttribute('data-acc');d.style.setProperty('--fs',f||1);if(g('sdp-pg-layout')==='stack')d.setAttribute('data-pg','stack');else d.removeAttribute('data-pg');if(g('sdp-motion')==='off')d.setAttribute('data-motion','off');else d.removeAttribute('data-motion')}catch(e){}};sdpApply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sdpApply)}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="inner">
@@ -33,9 +33,11 @@
 <input type="file" id="pg-imgfile" accept="image/*" hidden>
 <input type="file" id="pg-file" accept=".rkt,.scm,.txt,text/plain" hidden>
 <button type="button" id="pg-clear" class="chip">Leeren</button>
+<button type="button" id="pg-layout" class="chip" title="Code und Ausgabe nebeneinander oder untereinander (wie DrRacket) – auch unter Einstellungen">⇅ Untereinander</button>
 </div>
 <textarea id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Racket-Code"></textarea>
 </div>
+<div class="pg-split" role="separator" aria-orientation="vertical" aria-label="Breite von Code und Ausgabe ändern" tabindex="0"></div>
 <div class="pg-right">
 <div class="pg-outhead">Ausgabe</div>
 <div id="pg-anim" hidden></div>
@@ -71,7 +73,7 @@
 <script src="assets/js/pruefer.js?v=bf5ad2a8"></script>
 <script src="assets/js/editor.js?v=73171a18"></script>
 <script src="assets/js/stepper.js?v=9bfe9488"></script>
-<script src="assets/js/playground.js?v=958525e2"></script>
+<script src="assets/js/playground.js?v=bc23bb85"></script>
 </main>
 <footer>Lernhilfe zum Buch „Schreibe Dein Programm!“ von Michael Sperber und Herbert Klaeren · kein offizielles Material · Beispiele bitte selbst in DrRacket ausprobieren</footer>
 <script src="assets/js/app.js?v=72bf0324"></script>

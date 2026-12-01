@@ -78,7 +78,7 @@ def page(fname, title, body, katex=False, desc=""):
 <meta name="description" content="{html.escape(desc or 'Racket lernen mit „Schreibe Dein Programm!“: Erklärungen, Befehle, Glossar, Fehlermeldungen und Übungen.')}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">{kx}
-<script>window.sdpApply=function(){{try{{var d=document.documentElement,g=function(k){{return localStorage.getItem(k)}},t=g('sdp-design'),a=g('sdp-accent'),f=g('sdp-font');d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(a){{d.setAttribute('data-acc','');d.style.setProperty('--acc',a)}}else d.removeAttribute('data-acc');d.style.setProperty('--fs',f||1);if(g('sdp-motion')==='off')d.setAttribute('data-motion','off');else d.removeAttribute('data-motion')}}catch(e){{}}}};sdpApply();try{{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sdpApply)}}catch(e){{}}</script>
+<script>window.sdpApply=function(){{try{{var d=document.documentElement,g=function(k){{return localStorage.getItem(k)}},t=g('sdp-design'),a=g('sdp-accent'),f=g('sdp-font');d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(a){{d.setAttribute('data-acc','');d.style.setProperty('--acc',a)}}else d.removeAttribute('data-acc');d.style.setProperty('--fs',f||1);if(g('sdp-pg-layout')==='stack')d.setAttribute('data-pg','stack');else d.removeAttribute('data-pg');if(g('sdp-motion')==='off')d.setAttribute('data-motion','off');else d.removeAttribute('data-motion')}}catch(e){{}}}};sdpApply();try{{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sdpApply)}}catch(e){{}}</script>
 </head>
 <body>
 <header class="top"><div class="inner">
@@ -523,6 +523,9 @@ einstellungen_body = f"""
 <div class="swatches" data-set="sdp-accent">{"".join(f'<button type="button" data-v="{v}" style="--c:{v or '#3e5ba9'}" title="{n}" aria-label="{n}"></button>' for v, n in _ACC)}<label class="custom" title="Eigene Farbe">Eigene: <input type="color" value="#3e5ba9" aria-label="Eigene Akzentfarbe"></label></div>
 <h3>Schriftgröße</h3>
 <div class="seg" data-set="sdp-font"><button type="button" data-v="0.9">Klein</button><button type="button" data-v="">Normal</button><button type="button" data-v="1.12">Groß</button><button type="button" data-v="1.25">Sehr groß</button></div>
+<h3>Playground</h3>
+<div class="seg" data-set="sdp-pg-layout"><button type="button" data-v="">Nebeneinander</button><button type="button" data-v="stack">Untereinander (wie DrRacket)</button></div>
+<p class="hint">Untereinander: oben der Code (Definitionen), unten die Ausgabe (Interaktionen). Nebeneinander lässt sich die Trennlinie ziehen; die Höhe des Code-Felds änderst du unten rechts am Feld.</p>
 <h3>Animationen</h3>
 <div class="seg" data-set="sdp-motion"><button type="button" data-v="">Wie System</button><button type="button" data-v="off">Aus</button></div>
 <h3>Zurücksetzen</h3>
@@ -548,9 +551,11 @@ playground_body = """
 <input type="file" id="pg-imgfile" accept="image/*" hidden>
 <input type="file" id="pg-file" accept=".rkt,.scm,.txt,text/plain" hidden>
 <button type="button" id="pg-clear" class="chip">Leeren</button>
+<button type="button" id="pg-layout" class="chip" title="Code und Ausgabe nebeneinander oder untereinander (wie DrRacket) – auch unter Einstellungen">⇅ Untereinander</button>
 </div>
 <textarea id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Racket-Code"></textarea>
 </div>
+<div class="pg-split" role="separator" aria-orientation="vertical" aria-label="Breite von Code und Ausgabe ändern" tabindex="0"></div>
 <div class="pg-right">
 <div class="pg-outhead">Ausgabe</div>
 <div id="pg-anim" hidden></div>
