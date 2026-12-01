@@ -405,7 +405,7 @@ ol.pfad>li>a{text-decoration:none}
 textarea.ed-ta{position:relative;z-index:1;background:transparent!important;color:transparent!important;caret-color:var(--text)}
 textarea.ed-ta::selection{background:color-mix(in srgb,var(--ink) 28%,transparent)}
 textarea.ed-ta::placeholder{color:var(--muted)}
-.ed-err{background:var(--red-soft);color:inherit;border-radius:2px;text-decoration:underline wavy var(--red);text-decoration-skip-ink:none;text-underline-offset:3px}
+.ed-err{padding:0;background:var(--red-soft);color:inherit;border-radius:2px;text-decoration:underline wavy var(--red);text-decoration-skip-ink:none;text-underline-offset:3px}
 .ed-eof{display:inline-block;width:.6em}
 .ed-lint{margin-top:8px;display:flex;flex-direction:column;gap:4px}
 .ed-ok{font-size:13.5px;color:var(--ok)}
