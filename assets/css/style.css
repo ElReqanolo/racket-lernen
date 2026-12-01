@@ -401,7 +401,7 @@ ol.pfad>li>a{text-decoration:none}
 .ln-box{display:flex;align-items:stretch}
 .ln-box > textarea,.ln-box > .ed-wrap{flex:1;min-width:0}
 .ln-box textarea{border-top-left-radius:0;border-bottom-left-radius:0}
-.ln-gutter{margin:0;flex:none;min-width:3em;padding:12px 10px 0;font:14.5px/1.55 var(--mono);text-align:right;white-space:pre;overflow:hidden;color:var(--muted);opacity:.75;background:var(--code-bg);border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;user-select:none}
+.ln-gutter{margin:0;flex:none;contain:size;width:calc(4ch + 20px);padding:12px 10px 0;font:14.5px/1.55 var(--mono);text-align:right;white-space:pre;overflow:hidden;color:var(--muted);opacity:.75;background:var(--code-bg);border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;user-select:none}
 textarea.ed-ta{position:relative;z-index:1;background:transparent!important;color:transparent!important;caret-color:var(--text)}
 textarea.ed-ta::selection{background:color-mix(in srgb,var(--ink) 28%,transparent)}
 textarea.ed-ta::placeholder{color:var(--muted)}
