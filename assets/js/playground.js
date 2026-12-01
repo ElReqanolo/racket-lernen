@@ -367,7 +367,12 @@
   var hist = [], hpos = -1;
 
   // Editor-Komfort
-  function autosize() { window.RacketEditor.fit(ta, 320); }
+  // Höhe: wächst mit dem Code; zieht man das Feld unten rechts größer/kleiner, gilt das als neue Mindesthöhe
+  var minH = +store.get("sdp-pg-h") || 320, fitH = 0;
+  function autosize() { window.RacketEditor.fit(ta, minH); fitH = ta.offsetHeight; }
+  ta.addEventListener("mouseup", function () {
+    if (fitH && Math.abs(ta.offsetHeight - fitH) > 2) { minH = Math.max(160, ta.offsetHeight); store.set("sdp-pg-h", String(minH)); autosize(); }
+  });
   function insert(t) { window.RacketEditor.insertText(ta, t); }
   ta.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); return; }
@@ -464,6 +469,30 @@
     });
     stBox.addEventListener("click", function (e) { if (e.target === stBox) stClose(); });
   }
+
+  // Anordnung: nebeneinander (Trennlinie ziehbar) oder untereinander wie in DrRacket
+  var grid = document.querySelector(".pg"), split = document.querySelector(".pg-split"), layBtn = document.getElementById("pg-layout");
+  function setSplit(f) { f = Math.min(0.75, Math.max(0.25, f)); grid.style.gridTemplateColumns = "minmax(0," + f + "fr) 20px minmax(0," + (1 - f) + "fr)"; return f; }
+  var sp = parseFloat(store.get("sdp-pg-split")); if (sp) setSplit(sp);
+  if (split) {
+    split.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); split.setPointerCapture(e.pointerId); split.classList.add("drag");
+      function move(ev) { var r = grid.getBoundingClientRect(); store.set("sdp-pg-split", String(setSplit((ev.clientX - r.left) / r.width))); }
+      function up() { split.classList.remove("drag"); split.removeEventListener("pointermove", move); split.removeEventListener("pointerup", up); }
+      split.addEventListener("pointermove", move); split.addEventListener("pointerup", up);
+    });
+    split.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowLeft" ? -0.05 : e.key === "ArrowRight" ? 0.05 : 0; if (!d) return;
+      e.preventDefault(); store.set("sdp-pg-split", String(setSplit((parseFloat(store.get("sdp-pg-split")) || 0.5) + d)));
+    });
+  }
+  function layLabel() { if (layBtn) layBtn.textContent = document.documentElement.getAttribute("data-pg") === "stack" ? "⇆ Nebeneinander" : "⇅ Untereinander"; }
+  if (layBtn) layBtn.addEventListener("click", function () {
+    var stack = document.documentElement.getAttribute("data-pg") !== "stack";
+    try { if (stack) localStorage.setItem("sdp-pg-layout", "stack"); else localStorage.removeItem("sdp-pg-layout"); } catch (e) {}
+    if (window.sdpApply) window.sdpApply(); layLabel();
+  });
+  layLabel();
 
   // Bild einfügen
   var imgBtn = document.getElementById("pg-img"), imgIn = document.getElementById("pg-imgfile");
