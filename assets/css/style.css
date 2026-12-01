@@ -395,6 +395,8 @@ ol.pfad>li>a{text-decoration:none}
 .ed-wrap{position:relative}
 .ed-hl{position:absolute;inset:0;margin:0;border-style:solid;border-color:transparent;white-space:pre;color:var(--text);overflow:hidden;pointer-events:none;background:var(--code-bg);box-sizing:border-box}
 .ed-measure{visibility:hidden;bottom:auto}
+/* im Editor nur Farben, kein Fett/Kursiv: sonst ist der farbige Text je nach Browser breiter als das Textfeld darunter und der Cursor steht im Buchstaben */
+.ed-hl span{font-weight:inherit;font-style:inherit}
 /* Zeilennummern links neben den Code-Feldern */
 .ln-box{display:flex;align-items:stretch}
 .ln-box > textarea,.ln-box > .ed-wrap{flex:1;min-width:0}
