@@ -1,0 +1,13 @@
+Racket lernen – Lernhilfe zu „Schreibe Dein Programm!“
+
+Inhalte und Code dieses Repositorys stehen unter der Lizenz
+Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/legalcode.de
+
+Die Texte, Aufgaben und Musterlösungen bauen auf dem Buch „Schreibe Dein Programm!“
+von Michael Sperber und Herbert Klaeren auf (Tübingen University Press 2023),
+das ebenfalls unter CC BY-SA 4.0 steht: https://github.com/deinprogramm/schreibe-dein-programm
+
+Ausnahmen mit eigener Lizenz, die bei den Dateien liegt:
+- assets/fonts/  Bricolage Grotesque, Instrument Sans, JetBrains Mono (SIL Open Font License 1.1)
+- assets/katex/  KaTeX (MIT-Lizenz)

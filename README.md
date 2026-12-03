@@ -32,7 +32,7 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 │   │   ├── stepper.js            Stepper: Auswertung Schritt für Schritt im Substitutionsmodell
 │   │   └── playground.js         der Playground (Ausführen, Animationen, universe, Bilder, Stepper-Fenster)
 │   ├── fonts/                    Schriften Bricolage Grotesque, Instrument Sans, JetBrains Mono (SIL OFL, liegt bei)
-│   └── katex/                    Schrift und CSS für die Formeln der Lernübersicht (KaTeX, MIT-Lizenz)
+│   └── katex/                    Schrift und CSS für die Formeln der Lernübersicht (KaTeX, MIT-Lizenz, liegt bei)
 ├── src/                          Quellen: daraus entstehen die Seiten
 │   ├── build.py                  Generator – erzeugt die acht HTML-Seiten
 │   ├── beginner.py               Einsteigerhilfen: „Ausprobieren“-Knöpfe, Fachwort-Erklärungen
@@ -80,3 +80,5 @@ Modern und nach Programmieren aussehend, angelehnt an DrRacket: Racket-Blau und 
 ## Hinweis
 
 Inoffizielle Lernhilfe zum Buch „Schreibe Dein Programm!“ von Michael Sperber und Herbert Klaeren (Tübingen University Press 2023, Open Access). Das Buch und sein Quelltext stehen unter der Lizenz CC BY-SA 4.0: <https://github.com/deinprogramm/schreibe-dein-programm>.
+
+Diese Lernhilfe steht ebenfalls unter CC BY-SA 4.0 (siehe `LICENSE`); Schriften und KaTeX haben eigene Lizenzen, die bei den Dateien liegen.
