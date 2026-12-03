@@ -8,7 +8,8 @@
 
   // Bilder Pixel für Pixel vergleichen (für check-expect in Übungen und Playground, wie in DrRacket)
   function pixels(img, w, h) { var cv = document.createElement("canvas"); cv.width = w; cv.height = h; var c = cv.getContext("2d"); img.draw(c, 0, 0); return c.getImageData(0, 0, w, h).data; }
-  M.setImageEqual(function (a, b) {
+  // nur im Browser: editor.js wird auch beim Erstellen der Seiten und in den Node-Tests geladen, dort gibt es kein document
+  if (typeof document !== "undefined") M.setImageEqual(function (a, b) {
     if (Math.round(a.w) !== Math.round(b.w) || Math.round(a.h) !== Math.round(b.h)) return false;
     if (a.key() === b.key()) return true;
     var w = Math.max(1, Math.ceil(a.w)), h = Math.max(1, Math.ceil(a.h));

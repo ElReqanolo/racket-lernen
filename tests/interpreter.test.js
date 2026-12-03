@@ -108,6 +108,10 @@ test('Bilder: Größen und Gleichheit', () => {
   assert.equal(wert('(image-width (crop 0 0 5 5 (square 10 "solid" "red")))'), '5');
   assert.match(fehler('(square 10 "voll" "red")'), /Modus/);
   assert.match(fehler('(bitmap "fehlt.png")'), /nicht eingefügt/);
+  // gleich groß, aber verschieden: Test schlägt fehl statt abzustürzen (ohne Browser gibt es keinen Pixelvergleich)
+  const r = lauf('(check-expect (circle 10 "solid" "red") (square 20 "solid" "red"))');
+  assert.equal(r.fehler, null, r.fehler);
+  assert.equal(r.ok, false);
 });
 
 test('Ausgabe, big-bang und universe ohne Browser', () => {
