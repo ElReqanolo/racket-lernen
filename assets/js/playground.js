@@ -9,7 +9,7 @@
   var lvlSel = document.getElementById("pg-level"), anim = document.getElementById("pg-anim");
   var repl = document.getElementById("pg-repl"), clearBtn = document.getElementById("pg-clear"), shareBtn = document.getElementById("pg-share");
   if (!M || !ta) return;
-  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var E = window.RacketEditor, store = E.store, esc = E.esc;
 
   var BEISPIELE = {
     "Rechnen": '; Der Operator steht vorne in der Klammer\n(+ 1 2)\n(* 23 (+ 44 27))\n(/ 1 3)\n(sqrt 16)\n(string-append "Hallo, " "Welt!")\n(string-length "Racket")',
@@ -30,17 +30,7 @@
   var BEISPIEL_LEVEL = { "Listen": "vanilla", "Eigenschaften (check-property)": "vanilla", "Universe: zwei Welten": "vanilla" };
   Object.keys(BEISPIELE).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = k; ex.appendChild(o); });
 
-  // Bilder: Text messen und zeichnen
-  var mcv = document.createElement("canvas").getContext("2d");
-  M.setTextMeasure(function (s, size, font) { mcv.font = font || (size + "px sans-serif"); return { w: Math.ceil(mcv.measureText(s).width), h: Math.ceil(size * 1.2) }; });
-  function renderImg(img) {
-    var w = Math.max(1, Math.ceil(img.w)), h = Math.max(1, Math.ceil(img.h));
-    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-    img.draw(cv.getContext("2d"), 0, 0);
-    var f = Math.min(1, 420 / Math.max(w, h)); cv.style.width = Math.round(w * f) + "px"; cv.style.height = Math.round(h * f) + "px";
-    return cv;
-  }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderImg(img) { return E.renderImg(img, 420); }
   function line(cls, code, value, extra) {
     var d = document.createElement("div"); d.className = "pg-line " + cls;
     if (code) { var c = document.createElement("code"); c.className = "pg-src"; c.textContent = code; d.appendChild(c); }
@@ -369,20 +359,15 @@
   // Editor-Komfort
   // Höhe: wächst mit dem Code; zieht man das Feld unten rechts größer/kleiner, gilt das als neue Mindesthöhe
   var minH = +store.get("sdp-pg-h") || 320, fitH = 0;
-  function autosize() { window.RacketEditor.fit(ta, minH); fitH = ta.offsetHeight; }
+  function autosize() { E.fit(ta, minH); fitH = ta.offsetHeight; }
   ta.addEventListener("mouseup", function () {
     if (fitH && Math.abs(ta.offsetHeight - fitH) > 2) { minH = Math.max(160, ta.offsetHeight); store.set("sdp-pg-h", String(minH)); autosize(); }
   });
-  function insert(t) { window.RacketEditor.insertText(ta, t); }
+  function insert(t) { E.insertText(ta, t); }
   ta.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); return; }
     if (e.key === "Tab") { e.preventDefault(); insert("  "); return; }
-    if (e.key === "Enter") {
-      var before = ta.value.slice(0, ta.selectionStart), ln = before.slice(before.lastIndexOf("\n") + 1);
-      var ind = (/^\s*/.exec(ln) || [""])[0];
-      if ((ln.match(/\(/g) || []).length > (ln.match(/\)/g) || []).length) ind += "  ";
-      e.preventDefault(); insert("\n" + ind);
-    }
+    if (e.key === "Enter") { e.preventDefault(); E.newline(ta); }
   });
   ta.addEventListener("input", function () { store.set("sdp-playground", ta.value); autosize(); });
   // Eingabezeile „>“: mehrzeilig wie das Interaktionsfenster in DrRacket – Enter wertet aus, wenn der Ausdruck vollständig ist,
@@ -397,17 +382,13 @@
   repl.addEventListener("keydown", function (e) {
     var v0 = repl.value, caret = repl.selectionStart;
     if (e.key === "Enter" && !e.shiftKey && !replIncomplete(v0)) { e.preventDefault(); evalRepl(); }
-    else if (e.key === "Enter") {
-      var ln = v0.slice(0, caret); ln = ln.slice(ln.lastIndexOf("\n") + 1);
-      var ind = (/^\s*/.exec(ln) || [""])[0]; if ((ln.match(/\(/g) || []).length > (ln.match(/\)/g) || []).length) ind += "  ";
-      e.preventDefault(); window.RacketEditor.insertText(repl, "\n" + ind); replSize();
-    }
-    else if (e.key === "Tab" && window.RacketEditor) {
+    else if (e.key === "Enter") { e.preventDefault(); E.newline(repl); replSize(); }
+    else if (e.key === "Tab") {
       var pos = repl.selectionStart, st = pos, v = repl.value;
       while (st > 0 && !/[\s()\[\]";']/.test(v[st - 1])) st--;
       var pre = v.slice(st, pos); if (!pre) return;
       e.preventDefault();
-      var names = window.RacketEditor.names(ta.value, level()).filter(function (k) { return k.indexOf(pre) === 0; });
+      var names = E.names(ta.value, level()).filter(function (k) { return k.indexOf(pre) === 0; });
       if (!names.length) return;
       var c = names[0]; names.forEach(function (x) { while (x.indexOf(c) !== 0) c = c.slice(0, -1); });
       repl.value = v.slice(0, st) + c + v.slice(pos); repl.selectionStart = repl.selectionEnd = st + c.length;
@@ -574,8 +555,8 @@
   if (lv && lvlSel && M.LEVELS[lv[1]]) lvlSel.value = lv[1];
   if (m) { try { start = decodeURIComponent(escape(atob(m[1]))); } catch (e) {} }
   ta.value = start !== null ? start : (store.get("sdp-playground") || BEISPIELE["Bilder"]);
-  var ed = window.RacketEditor ? window.RacketEditor.attach(ta, { level: level }) : null;
-  if (ed) window.__pgLint = ed.lint;
+  var ed = E.attach(ta, { level: level });
+  window.__pgLint = ed.lint;
   autosize(); run();
-  if (ed) ed.lint();
+  ed.lint();
 })();
