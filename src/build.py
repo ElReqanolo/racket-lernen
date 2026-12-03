@@ -2,7 +2,7 @@
 """Erzeugt die HTML-Seiten der Website aus den Inhalten in src/inhalt.
 
 Aufruf (im Hauptordner des Repos):  python3 src/build.py
-Schreibt index.html, lernen.html, … in den Hauptordner. JavaScript, CSS und KaTeX liegen fertig in assets/.
+Schreibt index.html, lernen.html, … nach docs/. JavaScript, CSS und KaTeX liegen fertig in docs/assets/.
 """
 import re, json, html, os, subprocess, sys, hashlib
 

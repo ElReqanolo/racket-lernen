@@ -1,7 +1,7 @@
 // Gemeinsame Hilfen für die Node-Tests
 const fs = require('fs');
 const path = require('path');
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', 'docs');   // veröffentlichte Website
 const JS = path.join(ROOT, 'assets', 'js');
 const M = require(path.join(JS, 'racket.js'));
 global.window = global.window || {};

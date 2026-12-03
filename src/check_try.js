@@ -1,6 +1,6 @@
 // Entfernt „Ausprobieren“-Knöpfe, deren Code im Playground nicht sauber läuft (Pseudocode, Fragmente).
 // Geprüft wird wie im Playground: mit Sprachebene und Signaturprüfung.
-const fs=require('fs');const path=require('path');const JS=path.join(__dirname,'..','assets','js');const M=require(path.join(JS,'racket.js'));global.window={MiniRacket:M};require(path.join(JS,'editor.js'));const E=window.RacketEditor;
+const fs=require('fs');const path=require('path');const JS=path.join(__dirname,'..','docs','assets','js');const M=require(path.join(JS,'racket.js'));global.window={MiniRacket:M};require(path.join(JS,'editor.js'));const E=window.RacketEditor;
 const file=process.argv[2];const verbose=process.argv[3]==='-v';let s=fs.readFileSync(file,'utf8');let removed=0,kept=0;
 s=s.replace(/<a class="trybtn( errok)?" href="playground\.html#code=([^"&]+)(?:&amp;lvl=(\w+))?">[^<]*<\/a>/g,(all,errok,b64,lvl)=>{
   if(errok){kept++;return all;}

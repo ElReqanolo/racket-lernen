@@ -3,7 +3,7 @@ import re, json, html, os, subprocess, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))       # src/
 SRC = os.path.join(HERE, "inhalt")                       # Inhalte (Texte, Aufgaben, Tipps)
-OUT = os.path.dirname(HERE)                              # Hauptordner = veröffentlichte Website
+OUT = os.path.join(os.path.dirname(HERE), "docs")       # docs/ = veröffentlichte Website (GitHub Pages)
 NAV = [("index.html", "Start"), ("lernen.html", "Lernübersicht"), ("befehle.html", "Befehle"),
        ("glossar.html", "Glossar"), ("fehler.html", "Fehler"), ("uebungen.html", "Übungen"), ("playground.html", "Playground")]
 

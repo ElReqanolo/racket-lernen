@@ -1,4 +1,4 @@
-// Tests für den Racket-Interpreter (assets/js/racket.js)
+// Tests für den Racket-Interpreter (docs/assets/js/racket.js)
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { M, lauf } = require('./hilfen');
