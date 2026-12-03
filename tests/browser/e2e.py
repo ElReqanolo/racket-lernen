@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browsertests der ganzen Website (braucht Playwright: pip install playwright && playwright install chromium).
+"""Browsertests der ganzen Website (braucht Playwright: pip install -r requirements.txt && playwright install chromium).
 
 Aufruf im Hauptordner:  python3 tests/browser/e2e.py
 Startet selbst einen kleinen Webserver auf dem Hauptordner und prüft Seiten, Übungen und Playground

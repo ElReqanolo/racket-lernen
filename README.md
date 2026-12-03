@@ -28,7 +28,7 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 │   │   ├── racket.js             Racket-Interpreter für die Lehrsprachen (Sprachebenen, Signaturen, Bilder, Animationen)
 │   │   ├── pruefer.js            prüft Abgaben gegen die Musterlösung (feste Tests + Zufallstests) und formuliert Hinweise
 │   │   ├── uebungen.js           Abgabe, Auswahlfragen und Musterlösung auf der Übungsseite
-│   │   ├── editor.js             Vorschläge, Tab-Vervollständigung und Fehlermarkierung beim Tippen
+│   │   ├── editor.js             Code-Editor: Syntaxfarben, Zeilennummern, Vorschläge, Fehlermarkierung; gemeinsame Helfer für Übungen und Playground
 │   │   ├── stepper.js            Stepper: Auswertung Schritt für Schritt im Substitutionsmodell
 │   │   └── playground.js         der Playground (Ausführen, Animationen, universe, Bilder, Stepper-Fenster)
 │   ├── fonts/                    Schriften Bricolage Grotesque, Instrument Sans, JetBrains Mono (SIL OFL, liegt bei)
@@ -48,6 +48,9 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 │       └── aufgaben_extra.py     Auswahlfragen, Eingabefelder und Sonderregeln für die Prüfung
 ├── tests/                        automatische Tests (siehe unten)
 ├── package.json                  Befehle: npm run build, npm test, npm run test:browser
+├── requirements.txt              Python-Paket für die Browsertests (Playwright)
+├── .github/workflows/pruefen.yml prüft bei jedem Push: Seiten aktuell gebaut, alle Tests grün
+├── LICENSE                       CC BY-SA 4.0
 └── .nojekyll                     GitHub Pages liefert die Dateien unverändert aus
 ```
 
@@ -61,7 +64,7 @@ Modern und nach Programmieren aussehend, angelehnt an DrRacket: Racket-Blau und 
 
 - **Texte, Aufgaben oder Tipps ändern:** Dateien in `src/inhalt/` bearbeiten, dann `npm run build` (bzw. `python3 src/build.py`). Braucht Python 3, Node.js und das npm-Paket `katex` (`npm install`).
 - **JavaScript oder CSS ändern:** direkt in `assets/` – danach trotzdem `npm run build`, damit die Seiten die neue Version laden (Versionsnummer `?v=…` gegen alte Browser-Caches).
-- **Tests:** `npm test` prüft ohne Browser den Interpreter, die Online-Prüfung aller 125 Musterlösungen, die Fehlermarkierung, den Stepper, alle Codebeispiele und alle Links und Anker. `npm run test:browser` (braucht Playwright) prüft die Seiten im echten Browser am Computer und auf dem Handy: Laden ohne Fehler, Suche, alle Übungen richtig und falsch abgeben, Playground mit allen Beispielen, Stepper, Animationen, `universe` und Bild einfügen.
+- **Tests:** `npm test` prüft ohne Browser den Interpreter, die Online-Prüfung aller 125 Musterlösungen, die Fehlermarkierung, den Stepper, alle Codebeispiele und alle Links und Anker. `npm run test:browser` (braucht Playwright: `pip install -r requirements.txt` und einmal `playwright install chromium`) prüft die Seiten im echten Browser am Computer und auf dem Handy: Laden ohne Fehler, Suche, alle Übungen richtig und falsch abgeben, Playground mit allen Beispielen, Stepper, Animationen, `universe` und Bild einfügen.
 
 ## So wird bei den Übungen geprüft
 
