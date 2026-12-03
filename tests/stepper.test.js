@@ -1,4 +1,4 @@
-// Stepper (assets/js/stepper.js)
+// Stepper (docs/assets/js/stepper.js)
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { S, ausprobierLinks, beispiele } = require('./hilfen');

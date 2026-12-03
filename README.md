@@ -20,21 +20,26 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 ## Ordnerstruktur
 
 ```
-├── index.html, lernen.html, …    die veröffentlichten Seiten (von src/build.py erzeugt – nicht von Hand ändern)
-├── assets/
-│   ├── css/style.css             Gestaltung aller Seiten (hell/dunkel, Handy)
-│   ├── js/                       JavaScript (wird direkt so ausgeliefert)
-│   │   ├── app.js                Filter, Suche, Kapitelwahl, Fortschritt, Kopfzeile, Fachwort-Erklärungen
-│   │   ├── racket.js             Racket-Interpreter für die Lehrsprachen (Sprachebenen, Signaturen, Bilder, Animationen)
-│   │   ├── pruefer.js            prüft Abgaben gegen die Musterlösung (feste Tests + Zufallstests) und formuliert Hinweise
-│   │   ├── uebungen.js           Abgabe, Auswahlfragen und Musterlösung auf der Übungsseite
-│   │   ├── editor.js             Vorschläge, Tab-Vervollständigung und Fehlermarkierung beim Tippen
-│   │   ├── stepper.js            Stepper: Auswertung Schritt für Schritt im Substitutionsmodell
-│   │   └── playground.js         der Playground (Ausführen, Animationen, universe, Bilder, Stepper-Fenster)
-│   ├── fonts/                    Schriften Bricolage Grotesque, Instrument Sans, JetBrains Mono (SIL OFL, liegt bei)
-│   └── katex/                    Schrift und CSS für die Formeln der Lernübersicht (KaTeX, MIT-Lizenz)
+├── docs/                         die veröffentlichte Website (GitHub Pages: Branch main, Ordner /docs)
+│   ├── index.html, lernen.html, …  die Seiten (von src/build.py erzeugt – nicht von Hand ändern)
+│   ├── .nojekyll                 GitHub Pages liefert die Dateien unverändert aus
+│   └── assets/
+│       ├── css/style.css         Gestaltung aller Seiten (hell/dunkel, Handy)
+│       ├── js/                   JavaScript (wird direkt so ausgeliefert)
+│       │   ├── app.js            Filter, Suche, Kapitelwahl, Fortschritt, Kopfzeile, Einstellungen, Fachwort-Erklärungen
+│       │   ├── racket.js         Racket-Interpreter für die Lehrsprachen (Sprachebenen, Signaturen, Animationen)
+│       │   ├── image.js          Bilder für den Interpreter (Teilmenge von 2htdp/image)
+│       │   ├── pruefer.js        prüft Abgaben gegen die Musterlösung (feste Tests + Zufallstests) und formuliert Hinweise
+│       │   ├── editor.js         Code-Editor: Syntaxfarben, Zeilennummern, Vorschläge, Fehlermarkierung; gemeinsame Helfer
+│       │   ├── uebungen.js       Abgabe, Auswahlfragen und Musterlösung auf der Übungsseite
+│       │   ├── stepper.js        Stepper: Auswertung Schritt für Schritt im Substitutionsmodell
+│       │   └── playground.js     der Playground (Ausführen, Animationen, universe, Bilder, Stepper-Fenster)
+│       ├── fonts/                Schriften Bricolage Grotesque, Instrument Sans, JetBrains Mono (SIL OFL, liegt bei)
+│       └── katex/                Schrift und CSS für die Formeln der Lernübersicht (KaTeX, MIT-Lizenz, liegt bei)
 ├── src/                          Quellen: daraus entstehen die Seiten
-│   ├── build.py                  Generator – erzeugt die acht HTML-Seiten
+│   ├── build.py                  Generator – erzeugt die HTML-Seiten in docs/
+│   ├── vorlage.py                Seitenrahmen (Kopfzeile, Navigation, Fußzeile) und kleine Helfer
+│   ├── feste_seiten.py           Einstellungen und Playground (nur HTML)
 │   ├── beginner.py               Einsteigerhilfen: „Ausprobieren“-Knöpfe, Fachwort-Erklärungen
 │   ├── erste_schritte.py         Kapitel „Erste Schritte“ (mit DrRacket-Installation)
 │   ├── check_try.js              entfernt „Ausprobieren“-Knöpfe, deren Code nicht läuft
@@ -47,21 +52,23 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 │       ├── tipps.py              Tipps zu allen 125 Aufgaben
 │       └── aufgaben_extra.py     Auswahlfragen, Eingabefelder und Sonderregeln für die Prüfung
 ├── tests/                        automatische Tests (siehe unten)
+├── .github/workflows/pruefen.yml prüft bei jedem Push: Seiten aktuell gebaut, alle Tests grün
 ├── package.json                  Befehle: npm run build, npm test, npm run test:browser
-└── .nojekyll                     GitHub Pages liefert die Dateien unverändert aus
+├── requirements.txt              Python-Paket für die Browsertests (Playwright)
+└── LICENSE                       CC BY-SA 4.0
 ```
 
-Die Seite ist rein statisch: kein Server, keine Datenbank, keine Cookies, kein Tracking. Fortschritt, Code und Antworten speichert nur der eigene Browser (`localStorage`). Sie funktioniert auch offline, wenn man `index.html` direkt öffnet.
+Die Seite ist rein statisch: kein Server, keine Datenbank, keine Cookies, kein Tracking. Fortschritt, Code und Antworten speichert nur der eigene Browser (`localStorage`). Sie funktioniert auch offline, wenn man `docs/index.html` direkt öffnet.
 
 ## Gestaltung
 
-Modern und nach Programmieren aussehend, angelehnt an DrRacket: Racket-Blau und -Rot aus dem Racket-Logo, das Logo der Seite ist ein `(λ)`. Aller Racket-Code ist eingefärbt (Schlüsselwörter, Zeichenketten, Zahlen, Kommentare, Klammern je nach Tiefe) – auf den Seiten und beim Tippen im Playground. Fährt man über eine Klammer, wird wie in DrRacket der ganze zugehörige Ausdruck schattiert. Der Stepper nutzt die Farben aus DrRacket: grün, was als Nächstes ausgerechnet wird, lila das Ergebnis. Auf der Startseite rechnet ein Editorfenster einmal eine Aufgabe Schritt für Schritt vor. Weitere Bewegung gibt es nur als Antwort auf eine Handlung (Haken bei gelösten Aufgaben, neuer Schritt im Stepper). Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, sieht alles ohne Animation. Schriften: Bricolage Grotesque (Überschriften), Instrument Sans (Text), JetBrains Mono (Code) – alle unter der SIL Open Font License, die Lizenztexte liegen in `assets/fonts/`.
+Modern und nach Programmieren aussehend, angelehnt an DrRacket: Racket-Blau und -Rot aus dem Racket-Logo, das Logo der Seite ist ein `(λ)`. Aller Racket-Code ist eingefärbt (Schlüsselwörter, Zeichenketten, Zahlen, Kommentare, Klammern je nach Tiefe) – auf den Seiten und beim Tippen im Playground. Fährt man über eine Klammer, wird wie in DrRacket der ganze zugehörige Ausdruck schattiert. Der Stepper nutzt die Farben aus DrRacket: grün, was als Nächstes ausgerechnet wird, lila das Ergebnis. Auf der Startseite rechnet ein Editorfenster einmal eine Aufgabe Schritt für Schritt vor. Weitere Bewegung gibt es nur als Antwort auf eine Handlung (Haken bei gelösten Aufgaben, neuer Schritt im Stepper). Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, sieht alles ohne Animation. Schriften: Bricolage Grotesque (Überschriften), Instrument Sans (Text), JetBrains Mono (Code) – alle unter der SIL Open Font License, die Lizenztexte liegen in `docs/assets/fonts/`.
 
 ## Ändern, erstellen, testen
 
 - **Texte, Aufgaben oder Tipps ändern:** Dateien in `src/inhalt/` bearbeiten, dann `npm run build` (bzw. `python3 src/build.py`). Braucht Python 3, Node.js und das npm-Paket `katex` (`npm install`).
-- **JavaScript oder CSS ändern:** direkt in `assets/` – danach trotzdem `npm run build`, damit die Seiten die neue Version laden (Versionsnummer `?v=…` gegen alte Browser-Caches).
-- **Tests:** `npm test` prüft ohne Browser den Interpreter, die Online-Prüfung aller 125 Musterlösungen, die Fehlermarkierung, den Stepper, alle Codebeispiele und alle Links und Anker. `npm run test:browser` (braucht Playwright) prüft die Seiten im echten Browser am Computer und auf dem Handy: Laden ohne Fehler, Suche, alle Übungen richtig und falsch abgeben, Playground mit allen Beispielen, Stepper, Animationen, `universe` und Bild einfügen.
+- **JavaScript oder CSS ändern:** direkt in `docs/assets/` – danach trotzdem `npm run build`, damit die Seiten die neue Version laden (Versionsnummer `?v=…` gegen alte Browser-Caches).
+- **Tests:** `npm test` prüft ohne Browser den Interpreter, die Online-Prüfung aller 125 Musterlösungen, die Fehlermarkierung, den Stepper, alle Codebeispiele und alle Links und Anker. `npm run test:browser` (braucht Playwright: `pip install -r requirements.txt` und einmal `playwright install chromium`) prüft die Seiten im echten Browser am Computer und auf dem Handy: Laden ohne Fehler, Suche, alle Übungen richtig und falsch abgeben, Playground mit allen Beispielen, Stepper, Animationen, `universe` und Bild einfügen.
 
 ## So wird bei den Übungen geprüft
 
@@ -80,3 +87,5 @@ Modern und nach Programmieren aussehend, angelehnt an DrRacket: Racket-Blau und 
 ## Hinweis
 
 Inoffizielle Lernhilfe zum Buch „Schreibe Dein Programm!“ von Michael Sperber und Herbert Klaeren (Tübingen University Press 2023, Open Access). Das Buch und sein Quelltext stehen unter der Lizenz CC BY-SA 4.0: <https://github.com/deinprogramm/schreibe-dein-programm>.
+
+Diese Lernhilfe steht ebenfalls unter CC BY-SA 4.0 (siehe `LICENSE`); Schriften und KaTeX haben eigene Lizenzen, die bei den Dateien liegen.

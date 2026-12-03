@@ -1,4 +1,4 @@
-// Fehlermarkierung beim Tippen (assets/js/editor.js)
+// Fehlermarkierung beim Tippen (docs/assets/js/editor.js)
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { E, beispiele, ausprobierLinks } = require('./hilfen');

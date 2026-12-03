@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browsertests der ganzen Website (braucht Playwright: pip install playwright && playwright install chromium).
+"""Browsertests der ganzen Website (braucht Playwright: pip install -r requirements.txt && playwright install chromium).
 
 Aufruf im Hauptordner:  python3 tests/browser/e2e.py
 Startet selbst einen kleinen Webserver auf dem Hauptordner und prüft Seiten, Übungen und Playground
@@ -9,7 +9,7 @@ import asyncio, functools, http.server, os, socketserver, sys, threading
 from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "docs")
 SEITEN = ["index.html", "lernen.html", "befehle.html", "glossar.html", "fehler.html", "uebungen.html", "playground.html", "einstellungen.html"]
 fehler = []
 
@@ -107,7 +107,7 @@ async def main():
         check(any("fehlt eine Angabe" in m for m in msgs), "Fehlende Angabe wird beim Tippen markiert")
         await code_setzen(pg, "(define v (lambda (x) (* 2 x)))\n(v (+ 1 2))")
         await pg.click("#pg-step"); await pg.wait_for_timeout(300)
-        check(await pg.evaluate("document.querySelector('.st-pos').textContent") == "Schritt 1 von 3", "Stepper zeigt 3 Schritte")
+        check(await pg.evaluate("document.querySelector('.st-pos').textContent") == "Schritt 1 von 4", "Stepper zeigt 4 Schritte (erst Name → lambda, wie im Buch)")
         await pg.keyboard.press("End")
         check("6" in await pg.evaluate("document.querySelector('.st-after').textContent"), "Stepper endet mit 6")
         await pg.keyboard.press("Escape")
