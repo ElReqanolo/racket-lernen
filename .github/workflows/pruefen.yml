@@ -1,0 +1,17 @@
+# Prüft bei jedem Push und Pull Request: Seiten sind neu gebaut und alle Tests laufen.
+name: Prüfen
+on: [push, pull_request]
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm run build
+      - name: Erzeugte Seiten sind eingecheckt
+        run: git diff --exit-code || (echo "Bitte 'npm run build' ausführen und die Seiten mit einchecken." && exit 1)
+      - run: npm test
