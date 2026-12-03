@@ -78,6 +78,7 @@ playground_body = """
 <li>Das ist ein Nachbau im Browser – im Zweifel gilt, was DrRacket sagt. Mit „Link teilen“ werden eingefügte Bilder nicht mitgeschickt.</li>
 </ul></details>
 <script src="assets/js/racket.js"></script>
+<script src="assets/js/image.js"></script>
 <script src="assets/js/pruefer.js"></script>
 <script src="assets/js/editor.js"></script>
 <script src="assets/js/stepper.js"></script>

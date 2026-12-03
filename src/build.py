@@ -364,6 +364,7 @@ uebungen_body = f"""
 {u_tail}
 <script type="application/json" id="aufgaben-daten">{json.dumps({"kap": TASKDATA, "lern": LERNCODE}, ensure_ascii=False).replace("</", "<\\/").replace("nonempty-list-of", "cons-list-of")}</script>
 <script src="assets/js/racket.js"></script>
+<script src="assets/js/image.js"></script>
 <script src="assets/js/pruefer.js"></script>
 <script src="assets/js/editor.js"></script>
 <script src="assets/js/uebungen.js"></script>"""
@@ -475,7 +476,7 @@ def _highlight_pages(pgs):
 pages = _highlight_pages(pages)
 def _ver(path):
     return hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
-ASSETS = ["css/style.css", "favicon.svg"] + ["js/" + j + ".js" for j in ("app", "racket", "pruefer", "uebungen", "editor", "stepper", "playground")]
+ASSETS = ["css/style.css", "favicon.svg"] + ["js/" + j + ".js" for j in ("app", "racket", "image", "pruefer", "uebungen", "editor", "stepper", "playground")]
 _assets = {a: _ver(f"{OUT}/assets/{a}") for a in ASSETS}
 def _bust(htmltext):
     for a, v in _assets.items():

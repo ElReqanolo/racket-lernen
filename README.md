@@ -25,7 +25,8 @@ Eine Lernhilfe für DrRacket mit der Sprachebene „Schreibe Dein Programm! – 
 │   ├── css/style.css             Gestaltung aller Seiten (hell/dunkel, Handy)
 │   ├── js/                       JavaScript (wird direkt so ausgeliefert)
 │   │   ├── app.js                Filter, Suche, Kapitelwahl, Fortschritt, Kopfzeile, Fachwort-Erklärungen
-│   │   ├── racket.js             Racket-Interpreter für die Lehrsprachen (Sprachebenen, Signaturen, Bilder, Animationen)
+│   │   ├── racket.js             Racket-Interpreter für die Lehrsprachen (Sprachebenen, Signaturen, Animationen)
+│   │   ├── image.js              Bilder für den Interpreter (Teilmenge von 2htdp/image)
 │   │   ├── pruefer.js            prüft Abgaben gegen die Musterlösung (feste Tests + Zufallstests) und formuliert Hinweise
 │   │   ├── uebungen.js           Abgabe, Auswahlfragen und Musterlösung auf der Übungsseite
 │   │   ├── editor.js             Code-Editor: Syntaxfarben, Zeilennummern, Vorschläge, Fehlermarkierung; gemeinsame Helfer für Übungen und Playground
