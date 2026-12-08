@@ -1,0 +1,2 @@
+# nur für die Browsertests (npm run test:browser); danach einmal: playwright install chromium
+playwright>=1.40

@@ -65,8 +65,8 @@ def pg_link(code):
 
 
 import json as _json, os as _os, subprocess as _sp
-# eingebaute Namen direkt aus dem Interpreter holen (assets/js/racket.js)
-_RACKET = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "assets", "js", "racket.js")
+# eingebaute Namen direkt aus dem Interpreter holen (docs/assets/js/racket.js)
+_RACKET = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "docs", "assets", "js", "racket.js")
 BUILTINS = set(_json.loads(_sp.run(["node", "-e", "const M=require(process.argv[1]);console.log(JSON.stringify([...new M.Interp().global.vars.keys()]))", _RACKET], capture_output=True, text=True, check=True).stdout))
 
 

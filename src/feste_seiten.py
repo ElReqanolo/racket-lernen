@@ -1,22 +1,30 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground · Racket lernen</title>
-<meta name="description" content="Racket lernen mit „Schreibe Dein Programm!“: Erklärungen, Befehle, Glossar, Fehlermeldungen und Übungen.">
-<link rel="icon" href="assets/favicon.svg?v=6e6bdb33" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=028c72cd">
-<script>window.sdpApply=function(){try{var d=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('sdp-design'),a=g('sdp-accent'),f=g('sdp-font');d.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(a){d.setAttribute('data-acc','');d.style.setProperty('--acc',a)}else d.removeAttribute('data-acc');d.style.setProperty('--fs',f||1);if(g('sdp-pg-layout')==='stack')d.setAttribute('data-pg','stack');else d.removeAttribute('data-pg');if(g('sdp-motion')==='off')d.setAttribute('data-motion','off');else d.removeAttribute('data-motion')}catch(e){}};sdpApply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sdpApply)}catch(e){}</script>
-</head>
-<body>
-<header class="top"><div class="inner">
-<a class="brand" href="index.html"><span class="lam">λ</span><span>Racket lernen</span></a>
-<nav class="main"><a href="index.html">Start</a><a href="lernen.html">Lernübersicht</a><a href="befehle.html">Befehle</a><a href="glossar.html">Glossar</a><a href="fehler.html">Fehler</a><a href="uebungen.html">Übungen</a><a href="playground.html" class=active>Playground</a></nav>
-<a class="setbtn" href="einstellungen.html" title="Einstellungen" aria-label="Einstellungen">⚙</a>
-</div></header>
-<main>
+"""Seiten ohne erzeugte Inhalte: Einstellungen und Playground (nur HTML, die Logik steckt in assets/js)."""
 
+# ------------------------------------------------------------------ Einstellungen (gespeichert nur im eigenen Browser, angewendet von sdpApply im <head>)
+_ACC = [("", "Racket-Blau"), ("#0f7c86", "Türkis"), ("#2f7d32", "Grün"), ("#7b3fb5", "Lila"), ("#c4262e", "Racket-Rot"), ("#b85a12", "Orange"), ("#4a5466", "Graphit")]
+einstellungen_body = f"""
+<h1 class="page-title">Einstellungen</h1>
+<p class="lead">Passe die Seite an dich an. Änderungen gelten sofort auf allen Seiten und werden nur in deinem Browser gespeichert.</p>
+<div class="settings doc">
+<h3>Design</h3>
+<div class="seg" data-set="sdp-design"><button type="button" data-v="">Wie System</button><button type="button" data-v="light">Hell</button><button type="button" data-v="dark">Dunkel</button></div>
+<h3>Akzentfarbe</h3>
+<p class="hint">Farbe für Links, Knöpfe, Markierungen und die hellen Flächen.</p>
+<div class="swatches" data-set="sdp-accent">{"".join(f'<button type="button" data-v="{v}" style="--c:{v or '#3e5ba9'}" title="{n}" aria-label="{n}"></button>' for v, n in _ACC)}<label class="custom" title="Eigene Farbe">Eigene: <input type="color" value="#3e5ba9" aria-label="Eigene Akzentfarbe"></label></div>
+<h3>Schriftgröße</h3>
+<div class="seg" data-set="sdp-font"><button type="button" data-v="0.9">Klein</button><button type="button" data-v="">Normal</button><button type="button" data-v="1.12">Groß</button><button type="button" data-v="1.25">Sehr groß</button></div>
+<h3>Playground</h3>
+<div class="seg" data-set="sdp-pg-layout"><button type="button" data-v="">Nebeneinander</button><button type="button" data-v="stack">Untereinander (wie DrRacket)</button></div>
+<p class="hint">Untereinander: oben der Code (Definitionen), unten die Ausgabe (Interaktionen). Nebeneinander lässt sich die Trennlinie ziehen; die Höhe des Code-Felds änderst du unten rechts am Feld.</p>
+<h3>Animationen</h3>
+<div class="seg" data-set="sdp-motion"><button type="button" data-v="">Wie System</button><button type="button" data-v="off">Aus</button></div>
+<h3>Zurücksetzen</h3>
+<p><button type="button" class="chip" data-reset="design">Einstellungen auf Standard</button> <button type="button" class="chip danger" data-reset="all">Alle gespeicherten Daten löschen</button></p>
+<p class="hint">„Alle gespeicherten Daten löschen“ entfernt auch deinen Fortschritt, deinen Code und deine Antworten bei den Übungen und im Playground.</p>
+</div>"""
+
+# ------------------------------------------------------------------ Playground
+playground_body = """
 <h1 class="page-title">Playground</h1>
 <p class="lead">Programmiere direkt im Browser – fast wie in DrRacket: mit Sprachebene, Signaturprüfung, Stepper, Tests, Bildern und Animationen (<code>big-bang</code>, <code>universe</code>). <strong>Ausführen</strong> (oder Strg+Enter) zeigt die Ergebnisse, Bilder und Testergebnisse; in der Zeile mit „&gt;“ kannst du danach weitere Ausdrücke eintippen wie im Interaktionsfenster. Schon beim Tippen erscheinen passende Befehle als Vorschlag – mit <kbd>Tab</kbd> übernimmst du den markierten. Fehler wie fehlende Klammern, unbekannte Befehle oder fehlende Angaben werden schon beim Tippen rot unterstrichen.</p>
 <div class="pg">
@@ -69,13 +77,9 @@
 <li><strong>Komplexe Zahlen</strong> wie <code>3+4i</code> und <code>(sqrt -1)</code> mit <code>real-part</code>, <code>imag-part</code>, <code>magnitude</code>, <code>angle</code>, <code>make-polar</code>.</li>
 <li>Das ist ein Nachbau im Browser – im Zweifel gilt, was DrRacket sagt. Mit „Link teilen“ werden eingefügte Bilder nicht mitgeschickt.</li>
 </ul></details>
-<script src="assets/js/racket.js?v=9b52f6c8"></script>
-<script src="assets/js/pruefer.js?v=bf5ad2a8"></script>
-<script src="assets/js/editor.js?v=73171a18"></script>
-<script src="assets/js/stepper.js?v=9bfe9488"></script>
-<script src="assets/js/playground.js?v=7b7e2d3a"></script>
-</main>
-<footer>Lernhilfe zum Buch „Schreibe Dein Programm!“ von Michael Sperber und Herbert Klaeren · kein offizielles Material · Beispiele bitte selbst in DrRacket ausprobieren</footer>
-<script src="assets/js/app.js?v=72bf0324"></script>
-</body>
-</html>
+<script src="assets/js/racket.js"></script>
+<script src="assets/js/image.js"></script>
+<script src="assets/js/pruefer.js"></script>
+<script src="assets/js/editor.js"></script>
+<script src="assets/js/stepper.js"></script>
+<script src="assets/js/playground.js"></script>"""

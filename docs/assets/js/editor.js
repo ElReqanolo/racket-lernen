@@ -8,7 +8,8 @@
 
   // Bilder Pixel für Pixel vergleichen (für check-expect in Übungen und Playground, wie in DrRacket)
   function pixels(img, w, h) { var cv = document.createElement("canvas"); cv.width = w; cv.height = h; var c = cv.getContext("2d"); img.draw(c, 0, 0); return c.getImageData(0, 0, w, h).data; }
-  M.setImageEqual(function (a, b) {
+  // nur im Browser: editor.js wird auch beim Erstellen der Seiten und in den Node-Tests geladen, dort gibt es kein document
+  if (typeof document !== "undefined") M.setImageEqual(function (a, b) {
     if (Math.round(a.w) !== Math.round(b.w) || Math.round(a.h) !== Math.round(b.h)) return false;
     if (a.key() === b.key()) return true;
     var w = Math.max(1, Math.ceil(a.w)), h = Math.max(1, Math.ceil(a.h));
@@ -18,6 +19,25 @@
     }
     return diff <= Math.max(4, w * h * 0.004);
   });
+
+  // Gemeinsame Helfer für Übungen und Playground
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  // Text in Bildern messen und Bilder auf eine Leinwand zeichnen (scaleMax: größte angezeigte Seitenlänge)
+  if (typeof document !== "undefined") {
+    var mcv = document.createElement("canvas").getContext("2d");
+    M.setTextMeasure(function (s, size, font) { mcv.font = font || (size + "px sans-serif"); return { w: Math.ceil(mcv.measureText(s).width), h: Math.ceil(size * 1.2) }; });
+  }
+  function renderImg(img, scaleMax) {
+    var w = Math.max(1, Math.ceil(img.w)), h = Math.max(1, Math.ceil(img.h));
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    img.draw(cv.getContext("2d"), 0, 0);
+    if (scaleMax) { var f = Math.min(1, scaleMax / Math.max(w, h)); cv.style.width = Math.round(w * f) + "px"; cv.style.height = Math.round(h * f) + "px"; }
+    return cv;
+  }
 
   // ---------------------------------------------------------------- Syntaxfarben
   var KEYWORDS = new Set(["define", "lambda", "λ", "cond", "else", "if", "and", "or", "let", "let*", "letrec", "quote", "begin",
@@ -46,12 +66,11 @@
     }
     return out;
   }
-  function escH(t) { return t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
   // nest=true: jede Klammergruppe wird in <span class="sx"> eingeschlossen (für das Hervorheben zusammengehöriger Klammern)
   function highlight(src, nest) {
     var html = "", open = 0;
     tokens(src).forEach(function (t) {
-      var txt = escH(src.slice(t.s, t.e));
+      var txt = esc(src.slice(t.s, t.e));
       if (t.c === "t-par") {
         var cls = "t-par d" + (t.d % 4), opening = src[t.s] === "(" || src[t.s] === "[";
         if (nest && opening) { html += '<span class="sx"><span class="' + cls + '">' + txt + "</span>"; open++; return; }
@@ -335,7 +354,6 @@
   }
 
   // ---------------------------------------------------------------- Oberfläche
-  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
   function lineOf(src, pos) { return src.slice(0, pos).split("\n").length; }
 
   // Text an der Cursorstelle einfügen – über insertText, damit Strg+Z funktioniert
@@ -343,6 +361,13 @@
     if (document.execCommand && document.execCommand("insertText", false, t)) return;
     var s = ta.selectionStart; ta.value = ta.value.slice(0, s) + t + ta.value.slice(ta.selectionEnd);
     ta.selectionStart = ta.selectionEnd = s + t.length; ta.dispatchEvent(new Event("input"));
+  }
+  // Enter: neue Zeile mit der Einrückung der aktuellen Zeile, nach einer offenen Klammer zwei Leerzeichen mehr
+  function newline(ta) {
+    var before = ta.value.slice(0, ta.selectionStart), ln = before.slice(before.lastIndexOf("\n") + 1);
+    var ind = (/^\s*/.exec(ln) || [""])[0];
+    if ((ln.match(/\(/g) || []).length > (ln.match(/\)/g) || []).length) ind += "  ";
+    insertText(ta, "\n" + ind);
   }
   // Textfeld an den Inhalt anpassen, ohne dass die Seite springt, und die Seite mitscrollen, damit der Cursor sichtbar bleibt
   function fit(ta, min, max) {
@@ -395,7 +420,7 @@
 
     // farbiger Text im Hintergrund + rote Wellenlinie unter Fehlern
     function paint(errs) {
-      var src = ta.value, toks = tokens(src), out = "", ei = 0, inErr = -1;
+      var src = ta.value, toks = tokens(src), out = "", inErr = -1;
       var ranges = errs.map(function (e, k) { return { s: e.s, e: Math.max(e.e, e.s + 1), k: k }; }).sort(function (a, b) { return a.s - b.s; });
       var cuts = new Set([0, src.length]);
       toks.forEach(function (t) { cuts.add(t.s); cuts.add(t.e); });
@@ -544,5 +569,6 @@
   }
 
   function names(src, lv) { var g = analyse(src, lv).globals, r = Array.from(g.keys()); SPECIAL.concat(Array.from(PRIMS.keys())).forEach(function (k) { if (r.indexOf(k) < 0) r.push(k); }); return r.sort(function (a, b) { return a.length - b.length || (a < b ? -1 : 1); }); }
-  window.RacketEditor = { attach: attach, lineNumbers: lineNumbers, insertText: insertText, fit: fit, analyse: analyse, parse: parse, names: names, highlight: highlight, tokens: tokens };
+  window.RacketEditor = { attach: attach, lineNumbers: lineNumbers, insertText: insertText, newline: newline, fit: fit, analyse: analyse, names: names, highlight: highlight,
+    store: store, esc: esc, renderImg: renderImg };
 })();
