@@ -314,6 +314,11 @@
       if (scroll) window.scrollTo(0, 0);
     }
     function fromHash() {
+      // Sprung im Inhaltsverzeichnis beendet die Suche – sonst wäre das Ziel womöglich ausgeblendet
+      if (search && search.value) {
+        search.value = ""; unmark(doc); if (info) info.textContent = "";
+        doc.querySelectorAll(".abschnitt.hidden").forEach(function (e) { e.classList.remove("hidden"); });
+      }
       var h = decodeURIComponent(location.hash.slice(1));
       if (!h) { show(secs[0].id, false); return; }
       var target = document.getElementById(h);
@@ -357,7 +362,10 @@
     fromHash();
     var tocDet = document.querySelector("aside.toc details");
     if (tocDet && window.innerWidth < 860) tocDet.open = false;
-    tocLinks.forEach(function (a) { a.addEventListener("click", function () { if (tocDet && window.innerWidth < 860) tocDet.open = false; }); });
+    tocLinks.forEach(function (a) { a.addEventListener("click", function () {
+      if (tocDet && window.innerWidth < 860) tocDet.open = false;
+      if (a.hash === location.hash) fromHash();   // gleiches Ziel: kein hashchange, trotzdem Suche beenden und hinspringen
+    }); });
   }
 })();
 
